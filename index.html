@@ -432,7 +432,7 @@ div.cita { display: grid; gap: 8px; }
     <p><b>Un teorema no se refuta: se descubre que no lo era.</b> Si alguien encuentra un mundo que cumple los axiomas y contradice un teorema, la prueba tenía un paso falso que hay que encontrar. Para sus teoremas, el álgebra no ofrece falsabilidad: ofrece pruebas que cualquiera puede revisar paso por paso. Hay dos ayudas para revisarlas, y hacen cosas distintas. El verificador (<a href="#verificador">cuadro 9</a>) busca contraejemplos en los 885 mundos chicos; si no encuentra ninguno, no prueba nada sobre los mundos que no recorrió, y tampoco dice qué axiomas usa una prueba. Lean revisa la prueba para todos los mundos y a cada teorema le da sólo los axiomas que nombra: si compila, la prueba no usa otros.</p>
     <div class="panel" id="nucleo-3d">
       <h3>El núcleo, el cinturón y los golpes</h3>
-      <p>Al centro, el núcleo: los cuatro axiomas, envueltos en su traducción. Arriba, fuera del núcleo, las decisiones: la finitud, la batería limitada y el bucle. Alrededor, algunos teoremas, cada uno unido a lo que usa (capítulo 12). Del Axioma 4 no cuelga ninguno: sin él no cae un resultado, cae la pregunta. Afuera, el cinturón: las definiciones que el cálculo necesita y las lecturas de los teoremas. Más afuera, tres tesis de la lista y el anillo de las aplicaciones, vacío en el libro. Arrastre el dibujo para girarlo, también para verlo desde abajo; Ctrl y la rueda del ratón, o los botones, acercan y alejan. Toque un punto para ver qué es. Los golpes van uno por uno, o en la historia de un programa: las anomalías se juntan, los rescates pueden dar un resultado o no, aparece un rival, y usted decide si abandona el programa. Los teoremas que revisa Lean llevan una coraza. El libro no escribe ningún rival: el de este cuadro, la otra álgebra, es un supuesto de la página.</p>
+      <p>Al centro, el núcleo: los cuatro axiomas, envueltos en su traducción. Arriba, fuera del núcleo, las decisiones: la finitud, la batería limitada y el bucle. Alrededor, algunos teoremas, cada uno unido a lo que usa (capítulo 12). Del Axioma 4 no cuelga ninguno: sin él no cae un resultado, cae la pregunta. Afuera, el cinturón: las definiciones que el cálculo necesita y las lecturas de los teoremas. Más afuera, tres tesis de la lista y el anillo de las aplicaciones, vacío en el libro. Arrastre el dibujo para girarlo, también para verlo desde abajo; Ctrl y la rueda del ratón, o los botones, acercan y alejan. Toque un punto para ver qué es. Los golpes van uno por uno, o en la historia de un programa: las anomalías se juntan, los rescates pueden dar un resultado o no, aparece un rival, y usted decide si abandona el programa. Los teoremas que revisa Lean llevan una coraza. Alrededor, unidos por hilos, los campos con los que el álgebra comparte piezas: matemática, lógica, informática, lingüística, psicoanálisis y filosofía de la ciencia. No es un saber extraterritorial. El libro no escribe ningún rival: el de este cuadro, la otra álgebra, es un supuesto de la página.</p>
       <div class="botones" id="nucleo3d-modo">
         <button type="button" data-modo="uno" aria-pressed="true">Uno por uno</button>
         <button type="button" data-modo="hist" aria-pressed="false">La historia del programa</button>
@@ -2566,6 +2566,21 @@ function nucleoIniciar() {
   ];
   TEO.forEach((t, i) => { const a = i * 2 * Math.PI / TEO.length + 0.3; t.p = V(2.1 * Math.cos(a), [0.75, -0.6, 0.15][i % 3], 2.1 * Math.sin(a)); });
   const teo = id => TEO.find(t => t.id === id);
+  // los vecinos: el álgebra no es extraterritorial. Cada campo, con hilos a lo que comparte con él
+  const VECINOS = [
+    { n: "matemática: grafos y topología", color: "vuelta", y: 0.9, a: () => ["t3", "t5", "c11"].map(id => teo(id).p),
+      txt: "El álgebra es un multigrafo dirigido con etiquetas: puntos y flechas (capítulo 5). La cuenta de agujeros viene de Euler y de Kirchhoff, y en topología es el primer número de Betti del grafo (capítulo 9). El palomar (capítulo 8) es el principio del palomar de la combinatoria. Los hilos van a lo finito tiene agujero, a cerrar o unir y al palomar." },
+    { n: "lógica", color: "sujeto", y: -0.8, a: () => [V(0, 0, 0), teo("lema").p],
+      txt: "Axiomas, mundos que los cumplen, consistencia e independencia son nociones de la lógica. El anillo de tres lugares cumple los cuatro axiomas, y por eso son consistentes; un mundo que cumple los axiomas y no una tesis muestra que la tesis no se sigue de ellos. Miller escribió la sutura con el cero de Frege (capítulo 1). El hilo va al núcleo." },
+    { n: "informática: Lean", color: "muted", y: 0.7, a: () => TEO.filter(t => t.lean).map(t => t.p),
+      txt: "Lean es un asistente de demostración: un programa que revisa cada paso de una prueba. Revisa seis de los teoremas del dibujo, los que llevan coraza, y el verificador de la página recorre mundos chicos. Los hilos van a los seis." },
+    { n: "lingüística", color: "idioma", y: -0.9, a: () => [V(0, 0, 0)],
+      txt: "«Significante» es una palabra de Saussure que Lacan tomó y transformó. El libro no discute la lingüística: escribe la cadena con lugares y flechas, y el vínculo pasa por Lacan. La página lo marca porque el álgebra no es extraterritorial: lo que escribe viene de una lengua y de una ciencia que la estudia. El hilo va al núcleo." },
+    { n: "psicoanálisis: Freud y Lacan", color: "fg", y: 0.5, a: () => [13, 17, 3].map(i => centroSeg(i)),
+      txt: "De ahí vienen las tesis que el álgebra traduce y las lecturas del cinturón, cada una con su cita. Los hilos van a «el agujero es la Cosa», a «el libro de sueños escucha el nombre» y a la escucha." },
+    { n: "filosofía de la ciencia", color: "muted", y: -0.6, a: () => [V(0, 0, 0), centroSeg(0)],
+      txt: "Popper, Lakatos y Feyerabend: el núcleo, el cinturón, el registro de derrotas y lo que hace caer un programa (capítulos 1 y 2). Los hilos van al núcleo y al cinturón." },
+  ];
   const LEAN_TXT = " Lean revisa su prueba para todos los mundos: un paso falso en el libro rompería la exposición, no el teorema.";
 
   // el cinturón: doce definiciones y doce lecturas de teoremas
@@ -3131,6 +3146,13 @@ function nucleoIniciar() {
       const t = proyectar(V(0, -1.6, 0)); rotulo("el anillo de tres lugares", t.x, t.y, C.fija, ap, 20, true);
     }
     // el proyectil
+    if (!caida) VECINOS.forEach((vc, i) => {
+      const ang = i * 2 * Math.PI / VECINOS.length + 0.5, c = proyectar(V(4.7 * Math.cos(ang), vc.y, 4.7 * Math.sin(ang))), col = C[vc.color];
+      items.push({ vivo: true, z: c.z, f: () => { for (let k = 3; k >= 1; k--) circulo(c, 0.14 * k * c.s, col, 0.08); circulo(c, 0.08 * c.s, col, 0.85); } });
+      vc.a().forEach(v => { const b = proyectar(v); items.push({ z: (c.z + b.z) / 2 + 0.05, f: () => linea(c, b, col, 0.3, 1, [2, 5]) }); });
+      rotulo(vc.n, c.x, c.y - 0.45 * c.s - 4, col, profundo(c.z), 9);
+      toca(c, 0.4 * c.s, vc.n.charAt(0).toUpperCase() + vc.n.slice(1), vc.txt);
+    });
     // el rival: la otra álgebra, que sube desde abajo y se queda
     const hayRival = modo === "hist" ? H.rival : esc === "rival";
     if (hayRival && !caida) {
