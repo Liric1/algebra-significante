@@ -432,10 +432,10 @@ div.cita { display: grid; gap: 8px; }
     <p><b>Un teorema no se refuta: se descubre que no lo era.</b> Si alguien encuentra un mundo que cumple los axiomas y contradice un teorema, la prueba tenía un paso falso que hay que encontrar. Para sus teoremas, el álgebra no ofrece falsabilidad: ofrece pruebas que cualquiera puede revisar paso por paso. Hay dos ayudas para revisarlas, y hacen cosas distintas. El verificador (<a href="#verificador">cuadro 9</a>) busca contraejemplos en los 885 mundos chicos; si no encuentra ninguno, no prueba nada sobre los mundos que no recorrió, y tampoco dice qué axiomas usa una prueba. Lean revisa la prueba para todos los mundos y a cada teorema le da sólo los axiomas que nombra: si compila, la prueba no usa otros.</p>
     <div class="panel" id="nucleo-3d">
       <h3>El núcleo, el cinturón y los golpes</h3>
-      <p>Al centro, el núcleo: los cuatro axiomas, envueltos en su traducción. Arriba, fuera del núcleo, las decisiones: la finitud, la batería limitada y el bucle. Alrededor, algunos teoremas, cada uno unido a lo que usa (capítulo 12). Del Axioma 4 no cuelga ninguno: sin él no cae un resultado, cae la pregunta. Afuera, el cinturón: las definiciones que el cálculo necesita y las lecturas de los teoremas. Más afuera, tres tesis de la lista y el anillo de las aplicaciones, vacío en el libro. Arrastre el dibujo para girarlo, también para verlo desde abajo; Ctrl y la rueda del ratón, o los botones, acercan y alejan. Toque un punto para ver qué es. Los golpes van uno por uno, o se acumulan hasta que la teoría cae, si puede caer.</p>
+      <p>Al centro, el núcleo: los cuatro axiomas, envueltos en su traducción. Arriba, fuera del núcleo, las decisiones: la finitud, la batería limitada y el bucle. Alrededor, algunos teoremas, cada uno unido a lo que usa (capítulo 12). Del Axioma 4 no cuelga ninguno: sin él no cae un resultado, cae la pregunta. Afuera, el cinturón: las definiciones que el cálculo necesita y las lecturas de los teoremas. Más afuera, tres tesis de la lista y el anillo de las aplicaciones, vacío en el libro. Arrastre el dibujo para girarlo, también para verlo desde abajo; Ctrl y la rueda del ratón, o los botones, acercan y alejan. Toque un punto para ver qué es. Los golpes van uno por uno, o en la historia de un programa: las anomalías se juntan, los rescates pueden dar un resultado o no, aparece un rival, y usted decide si abandona el programa. Los teoremas que revisa Lean llevan una coraza. El libro no escribe ningún rival: el de este cuadro, la otra álgebra, es un supuesto de la página.</p>
       <div class="botones" id="nucleo3d-modo">
         <button type="button" data-modo="uno" aria-pressed="true">Uno por uno</button>
-        <button type="button" data-modo="acum" aria-pressed="false">Acumular los golpes</button>
+        <button type="button" data-modo="hist" aria-pressed="false">La historia del programa</button>
         <button type="button" id="nucleo3d-reiniciar" hidden>Reiniciar</button>
       </div>
       <canvas id="nucleo3d" role="img" aria-label="El núcleo de cuatro axiomas envuelto en su traducción, las decisiones, los teoremas unidos a lo que usan, el cinturón de definiciones y lecturas, tres tesis y el anillo vacío de las aplicaciones, en tres dimensiones. El texto de abajo dice qué pasa con cada golpe."></canvas>
@@ -456,17 +456,31 @@ div.cita { display: grid; gap: 8px; }
         <button type="button" data-esc="mundo" aria-pressed="false">Un mundo contra un teorema</button>
         <button type="button" data-esc="tesis" aria-pressed="false">Un mundo contra una tesis</button>
         <button type="button" data-esc="lectura" aria-pressed="false">Un texto contra una lectura</button>
-        <button type="button" data-esc="rival" aria-pressed="false">Un programa rival mejor</button>
+        <button type="button" data-esc="rival" aria-pressed="false">Un rival supuesto: la otra álgebra</button>
         <button type="button" data-esc="todos" aria-pressed="false" id="nucleo3d-todos">Todos, uno tras otro</button>
+      </div>
+      <div class="botones" id="nucleo3d-historia" hidden>
+        <button type="button" data-decide="fruto" id="nucleo3d-fruto">Un rescate da un resultado nuevo</button>
+        <button type="button" data-decide="abandonar" id="nucleo3d-abandonar" hidden>Abandonar el programa</button>
+        <button type="button" data-decide="conservar" id="nucleo3d-conservar" hidden>Conservarlo</button>
+        <button type="button" data-decide="resurge" id="nucleo3d-resurge" hidden>El programa resurge</button>
       </div>
       <p id="nucleo3d-texto" aria-live="polite"></p>
       <p class="campo" id="nucleo3d-estado" aria-live="polite" hidden></p>
-      <p class="campo"><span><span class="ley3d" style="background:var(--vuelta)"></span>núcleo: axiomas y traducción<span class="ley3d" style="background:var(--muted);border-radius:2px"></span>decisiones<span class="ley3d" style="background:var(--fija)"></span>teoremas<span class="ley3d" style="background:var(--sujeto)"></span>definiciones<span class="ley3d" style="background:var(--idioma)"></span>lecturas<span class="ley3d" style="background:var(--fg);border-radius:2px"></span>tesis<span class="ley3d" style="border:1px dashed var(--muted)"></span>aplicaciones<span class="ley3d" style="background:var(--cae)"></span>lo que cae</span></p>
+      <ol class="campo" id="nucleo3d-registro" hidden></ol>
+      <p class="campo"><span><span class="ley3d" style="background:var(--vuelta)"></span>núcleo: axiomas y traducción<span class="ley3d" style="background:var(--muted);border-radius:2px"></span>decisiones<span class="ley3d" style="background:var(--fija)"></span>teoremas<span class="ley3d" style="background:var(--sujeto)"></span>definiciones<span class="ley3d" style="background:var(--idioma)"></span>lecturas<span class="ley3d" style="background:var(--fg);border-radius:2px"></span>tesis<span class="ley3d" style="border:1px dashed var(--muted)"></span>aplicaciones<span class="ley3d" style="background:var(--cae)"></span>lo que cae y las anomalías<span class="ley3d" style="border:2px solid var(--vuelta);border-radius:2px"></span>coraza de Lean<span class="ley3d" style="background:var(--fija)"></span>el rival y lo que da resultados</span></p>
+      <details>
+        <summary>Tres voces sobre cuándo cae una teoría</summary>
+        <p><b>Popper.</b> «El criterio para establecer el status científico de una teoría es su refutabilidad o su testabilidad». Una teoría refutada se puede rescatar con un supuesto auxiliar ad hoc, pero «sólo al precio de destruir o, al menos, rebajar su status científico» (<i>Conjeturas y refutaciones</i>, Barcelona, Paidós, p. 61).</p>
+        <p><b>Lakatos.</b> Un caso solo no refuta: «There is no falsification before the emergence of a better theory» (p. 229). Un programa se elimina si degenera «and there is a better, rival, metaphysics to replace it» (p. 235), y el núcleo puede derrumbarse «if and when the programme ceases to anticipate novel facts» (p. 243). Las páginas son las de la reimpresión en S. G. Harding (ed.), <i>Can Theories Be Refuted?</i>, Dordrecht, Reidel, 1976.</p>
+        <p><b>Feyerabend.</b> Toda teoría vive en un «océano de anomalías» (p. 38). Con los criterios de Lakatos, abandonar un programa degenerativo es legítimo, y también conservarlo: «la mariposa sale cuando la oruga ha alcanzado su estado más bajo de degradación» (p. 172). Esos criterios no pueden «especificar las circunstancias en las que un programa de investigación debe de abandonarse», y de ahí su «todo sirve» (p. 174) (<i>Tratado contra el método</i>, Madrid, Tecnos, 1986).</p>
+        <p>En el cuadro, la caída por anomalías no existe, el rival es un supuesto de la página (el libro no escribe ninguno) y la decisión es un botón. Las dos maneras de vaciar la teoría (sin traducciones o sin teoremas) son pérdidas de contenido, no falsaciones.</p>
+      </details>
     </div>
     <details>
       <summary>Falsable e irrefutable: el PIC y Lakatos</summary>
       <p>«Siguiendo a Imre Lákatos», el PIC llama núcleo central a los supuestos establecidos «por decisión metodológica de los protagonistas», y escribe que el núcleo «es falsable» (p. 8). Lakatos usa la misma frase para decir otra cosa. La heurística negativa de un programa <span class="trad" lang="en" data-es="nos prohíbe dirigir el modus tollens contra este “núcleo duro”">«forbids us to direct the modus tollens at this 'hard core'»</span> (p. 241), y en el programa de Newton <span class="trad" lang="en" data-es="este “núcleo” es “irrefutable” por la decisión metodológica de sus protagonistas">«this 'core' is 'irrefutable' by the methodological decision of its protagonists»</span> («Falsification and the Methodology of Scientific Research Programmes», 1970; reimpresión de 1976, p. 242).</p>
-      <p>La tensión se disuelve por la modalidad. El «irrefutable» de Lakatos dice qué se hace cuando aparece un caso adverso: no se lo dirige contra el núcleo, sino contra el cinturón. El «falsable» del PIC dice qué se puede pensar: que hay un caso concebible que choca con el núcleo. Tampoco Lakatos hace intocable al núcleo: puede caer <span class="trad" lang="en" data-es="si y cuando el programa deja de anticipar hechos nuevos">«if and when the programme ceases to anticipate novel facts»</span> (p. 243), pero no por un caso. Lo que el PIC llama falsable está más cerca de lo que Popper llamó discusión crítica: «es posible una discusión crítica hasta de teorías irrefutables» (<i>Conjeturas y refutaciones</i>, cap. 8, p. 245).</p>
+      <p>La tensión se disuelve por la modalidad. El «irrefutable» de Lakatos dice qué se hace cuando aparece un caso adverso: no se lo dirige contra el núcleo, sino contra el cinturón. El «falsable» del PIC dice qué se puede pensar: que hay un caso concebible que choca con el núcleo. Tampoco Lakatos hace intocable al núcleo: puede caer <span class="trad" lang="en" data-es="si y cuando el programa deja de anticipar hechos nuevos">«if and when the programme ceases to anticipate novel facts»</span> (p. 243), pero no por un caso. Hace falta además un rival mejor: <span class="trad" lang="en" data-es="no hay falsación antes de que aparezca una teoría mejor">«there is no falsification before the emergence of a better theory»</span> (p. 229). Y ni siquiera entonces obliga a abandonarlo: Lakatos admite que «es posible adherirse racionalmente a un programa degenerativo hasta que sea superado por otro programa rival e incluso después» (citado por Feyerabend, <i>Tratado contra el método</i>, Madrid, Tecnos, 1986, pp. 172-173). Lo que el PIC llama falsable está más cerca de lo que Popper llamó discusión crítica: «es posible una discusión crítica hasta de teorías irrefutables» (<i>Conjeturas y refutaciones</i>, cap. 8, p. 245).</p>
       <p>Lo que falta es la forma del caso. Si ningún concepto se valora solo (premisa 1, p. 3), un caso adverso golpea un conjunto de tesis, y para saber cuál cede hacen falta las deducciones. El libro da tres pasos: escribe el núcleo como axiomas, los traduce a Lacan, y separa el núcleo, que son los axiomas con su traducción, del cinturón, que son las definiciones que el cálculo necesita y las lecturas de los teoremas. Con eso, el caso que objeta es un mundo que se puede dibujar y revisar.</p>
       <p>El libro cumple así el criterio del PIC sin haber aplicado nada. La falsabilidad de Popper en sentido estricto sigue pendiente, en el nivel de la aplicación. Ahí cae también el ejemplo que el PIC toma de Eidelsztein para mostrar un argumento que no se puede criticar, el de Freud que siempre tiene razón (p. 10): es una discusión sobre datos clínicos.</p>
     </details>
@@ -501,7 +515,7 @@ div.cita { display: grid; gap: 8px; }
         <li><b>Simetría.</b> Toda tesis pasa por los pasos 3 y 4, la sostenga quien la sostenga. Las de Lacan y las del PIC también.</li>
         <li><b>Una lista fijada antes de calcular.</b> Las tesis que el libro juzga se fijan con fecha, para que nadie elija después las victorias ni las derrotas. No hay cuota de derrotas, porque una cuota invita a fabricarlas.</li>
         <li><b>Registro de derrotas.</b> Una tesis que cae bajo una traducción queda registrada como caída bajo esa traducción, aunque después se la cambie.</li>
-        <li><b>Progreso.</b> Un cambio de traducción es progresivo si da un resultado que antes no estaba, un teorema o un veredicto sobre otra tesis; si sólo rescata la tesis que había caído, es degenerativo, y el registro lo dice. La regla es de Lakatos (p. 228), adaptada, y la adaptación pierde algo: un teorema nuevo no es un hecho nuevo.</li>
+        <li><b>Progreso.</b> Un cambio de traducción es progresivo si da un resultado que antes no estaba, un teorema o un veredicto sobre otra tesis; si sólo rescata la tesis que había caído, es degenerativo, y el registro lo dice. Llamarlo así describe, y no obliga a abandonar nada. Tampoco es definitivo: si un cambio que sólo rescataba da después un resultado nuevo, se escribe debajo, con su fecha, que pasó a ser progresivo. La regla es de Lakatos (p. 228), adaptada, y la adaptación pierde algo: un teorema nuevo no es un hecho nuevo. Con el tercer nivel vacío, el libro puede ser progresivo en la teoría, y nada más. Y le falta el rival: Lakatos juzga un programa frente a sus rivales, y el libro no escribe ninguno.</li>
       </ul>
     </details>
     <details>
@@ -1138,7 +1152,7 @@ div.cita { display: grid; gap: 8px; }
       <ol>
         <li><b>El álgebra de ahora es el caso sin la pieza.</b> Un álgebra con cruces, olvidados los cruces, tiene que dar los mundos de ahora, y sus teoremas tienen que seguir valiendo ahí. Si no, no es un desarrollo de este programa: es otro.</li>
         <li><b>La pieza da un veredicto sobre una tesis que estaba fuera del lenguaje, y se registra salga como salga.</b> Si con recorridos la repetición como lo <i>même</i> queda refutada, eso es progreso del programa, aunque sea una derrota de la tesis.</li>
-        <li><b>Una pieza agregada sólo para que una tesis caída vuelva a valer es degenerativa</b>, y el registro lo dice. El cofre cayó cuando un nombre vuelve. Una pieza que le devolviera al cofre un contenido que fije, sin predecir nada sobre otra tesis, sería ese caso.</li>
+        <li><b>Una pieza agregada sólo para que una tesis caída vuelva a valer es degenerativa</b>, y el registro lo dice; si después da un resultado nuevo, se escribe debajo, con su fecha, que pasó a ser progresiva (capítulo 2). El cofre cayó cuando un nombre vuelve. Una pieza que le devolviera al cofre un contenido que fije, sin predecir nada sobre otra tesis, sería ese caso.</li>
       </ol>
       <p>Lakatos agrega algo que acá se cumple de manera literal: <span class="trad" lang="en" data-es="si la heurística positiva está claramente explicitada, las dificultades del programa son matemáticas más que empíricas">«if the positive heuristic is clearly spelt out, the difficulties of the programme are mathematical rather than empirical»</span> (pp. 244-245). Las dificultades de esta agenda son de matemática y de traducción. <span class="sc">aplicación</span> El contacto con el material de un análisis es otro nivel, el de la aplicación, que en el libro está vacío. Mientras siga vacío, el programa puede progresar en la teoría, y nada más.</p>
       <p><b>La pregunta que queda.</b> De los tres registros, el álgebra escribe el agujero del simbólico, lee débilmente la consistencia del imaginario y deja nombrada una lectura de lo real. Lo que los anuda no lo escribe. Queda por saber qué anuda a los tres en un álgebra que tenga cruces, y qué es un cruce para el sujeto que la cadena representa.</p>
@@ -2540,18 +2554,19 @@ function nucleoIniciar() {
 
   // algunos teoremas y lo que usan, según la tabla del capítulo 12
   const TEO = [
-    { id: "lema", n: "el lema de la escucha", usa: [], dec: [], fija: true },
-    { id: "t1", n: "la segunda vez", usa: [2], dec: [], fija: true },
-    { id: "c11", n: "el palomar", usa: [2], dec: ["bateria"], fija: true },
-    { id: "t6", n: "la pérdida y la segunda vez", usa: [], de: "t1", dec: ["finitud"], fija: true },
-    { id: "t2", n: "el inquilino", usa: [0, 1, 2], dec: [], fija: true },
-    { id: "t3", n: "lo finito tiene agujero", usa: [1, 2], dec: ["finitud"] },
+    { id: "lema", lean: true, n: "el lema de la escucha", usa: [], dec: [], fija: true },
+    { id: "t1", lean: true, n: "la segunda vez", usa: [2], dec: [], fija: true },
+    { id: "c11", lean: true, n: "el palomar", usa: [2], dec: ["bateria"], fija: true },
+    { id: "t6", lean: true, n: "la pérdida y la segunda vez", usa: [], de: "t1", dec: ["finitud"], fija: true },
+    { id: "t2", lean: true, n: "el inquilino", usa: [0, 1, 2], dec: [], fija: true },
+    { id: "t3", lean: true, n: "lo finito tiene agujero", usa: [1, 2], dec: ["finitud"] },
     { id: "finvuelve", n: "lo finito vuelve", usa: [0, 1, 2], dec: ["finitud"] },
     { id: "t5", n: "cerrar o unir", usa: [], dec: ["finitud"] },
     { id: "bucle1", n: "en el bucle, un sujeto que vuelve", usa: [0], dec: ["bucle"], def: "cuantos" },
   ];
   TEO.forEach((t, i) => { const a = i * 2 * Math.PI / TEO.length + 0.3; t.p = V(2.1 * Math.cos(a), [0.75, -0.6, 0.15][i % 3], 2.1 * Math.sin(a)); });
   const teo = id => TEO.find(t => t.id === id);
+  const LEAN_TXT = " Lean revisa su prueba para todos los mundos: un paso falso en el libro rompería la exposición, no el teorema.";
 
   // el cinturón: doce definiciones y doce lecturas de teoremas
   const R = 3.05, r = 0.24, NS = 24, INC = 0.12;
@@ -2610,7 +2625,10 @@ function nucleoIniciar() {
     bucle: ["El bucle, un postulado", "La tesis del PIC de que la cadena tiene la estructura de un bucle, escrita como tres condiciones: de cada lugar sale una sola flecha, a cada lugar llega una sola, y desde cualquier lugar se llega a cualquier otro. No se deduce de los cuatro axiomas: la recta y la rotonda los cumplen y no son bucles. Se agrega cuando un resultado lo necesita (capítulo 6)."],
     def: ["Una definición del cinturón", "Las definiciones que el cálculo necesita están en el cinturón. No son verdaderas ni falsas: se juzgan por lo que dejan demostrar, y si otra sirve mejor se cambian (capítulo 2)."],
     lec: ["Una lectura de un teorema", "Las lecturas de los teoremas están en el cinturón. Un mundo no las toca, porque el teorema vale en todos; las toca un texto. Si una cae, cae la tesis leída, no el teorema, y se registra (capítulo 2)."],
-    rescate: ["Una traducción que sólo rescata", "Reemplaza a una lectura caída sin dar ningún resultado nuevo. Con la regla del capítulo 2, es un cambio degenerativo, y el registro lo dice."],
+    rescate: ["Una traducción que sólo rescata", "Reemplaza a una lectura caída sin dar ningún resultado nuevo. Con la regla del capítulo 2, por ahora es un cambio degenerativo. Puede dar un resultado más adelante: las ideas nuevas son al principio «casi completamente ad hoc» (Lakatos, según Feyerabend, p. 79)."],
+    fruto: ["Un rescate que dio un resultado", "Empezó como una traducción ad hoc y después anticipó algo que antes no estaba: el cambio pasó a ser progresivo (capítulo 2). La oruga y la mariposa (Feyerabend, p. 172)."],
+    anom: ["El océano de anomalías", "Cada punto rojo es una anomalía registrada: una lectura que cayó o una tesis que no se sigue de los axiomas. Toda teoría vive rodeada de ellas (Feyerabend, p. 38), y «casi ninguna teoría es consistente con los hechos» (p. 49). Solas, no tumban nada."],
+    rival: ["El rival supuesto: la otra álgebra", "El libro no escribe ningún rival: éste es un supuesto de la página. Es la que niega el Axioma 1. Tal como está, pierde el inquilino, lo finito vuelve y que el sujeto del bucle vuelva; lo que no usa el Axioma 1 vale en las dos. Que sea un rival mejor es un supuesto de este cuadro, no un resultado del libro."],
     aplic: ["Las aplicaciones", "Una aplicación se ataca con un material escrito con un procedimiento fijado antes de leerlo, y si acierta, cae la aplicación. En el libro este nivel está vacío: ahí quedaría la falsabilidad de Popper en sentido estricto (capítulos 1 y 2)."],
   };
 
@@ -2636,7 +2654,7 @@ function nucleoIniciar() {
   };
 
   // la caída: cada grupo cae si el motivo lo arrastra
-  const CAEN = { traduccion: ["trad", "lec", "tes"], teoremas: ["teo", "lec"], rival: ["trad", "ax", "dec", "teo", "def", "lec", "tes"] };
+  const CAEN = { traduccion: ["trad", "lec", "tes"], teoremas: ["teo", "lec"] };
   let caida = null;   // { motivo, c }
   const azar = v => { const s = Math.sin(v.x * 12.99 + v.y * 4.1 + v.z * 78.23) * 43758.5; return s - Math.floor(s); };
   const ORDEN = { lec: 0.06, tes: 0.1, teo: 0.18, trad: 0.3, def: 0.4, dec: 0.46, ax: 0.55 };
@@ -2678,7 +2696,7 @@ function nucleoIniciar() {
   const OTRA = V(0, -2.4, 0);
   const usaA1 = TEO.filter(t => t.usa.includes(0));
 
-  // los golpes; obj dice a qué apunta cada uno (en el modo acumulado cambia de golpe en golpe)
+  // los golpes; obj dice a qué apunta cada uno (en la historia del programa cambia de golpe en golpe)
   let obj = { ax: 0, teo: "t1", seg: 20 };
   const desdeDe = t => t.usa.length ? AX[t.usa[0]].p : t.de ? teo(t.de).p : t.dec.length ? posDec[t.dec[0]] : null;
   const ESC = {
@@ -2686,65 +2704,89 @@ function nucleoIniciar() {
     traduccion: { blanco: () => escala(AX[obj.ax].p, 1.15), forma: () => obj.ax === 0 ? "sem14" : "texto", texto: "<b>Atacar su traducción.</b> Solo, un axioma no dice nada de Lacan; la traducción le da contenido, y por ahí se lo ataca. El Axioma 1 tiene un flanco a la vista: en el Seminario 14 Lacan explica la frase que el axioma traduce con la repetición, y no con una flecha entre dos lugares. El libro toma la frase en los dos sentidos y lo marca (capítulo 1). Si un texto contradijera la traducción, caería lo que se leía con ella; el axioma seguiría en el cálculo, sin decir nada de Lacan." },
     contradiccion: { blanco: () => null, forma: () => "contra", texto: "<b>Una contradicción.</b> El núcleo no puede caer por una contradicción: el anillo de tres lugares, donde cada uno representa al sujeto para el siguiente, cumple los cuatro axiomas, y eso se comprueba a mano. Una tesis sí puede caer así: si junto con los axiomas da una contradicción, ningún mundo la cumple, y queda refutada." },
     definicion: { blanco: () => centroSeg(0), forma: () => "def", texto: "<b>Otra definición.</b> Una definición no es verdadera ni falsa: se juzga por lo que deja demostrar. Si no escribe lo que dice escribir, u otra sirve mejor, se cambia, y se rehace lo que dependía de ella (capítulo 12). Con otra definición de fijar habría que rehacer los teoremas que hablan de fijar." },
-    prueba: { blanco: () => { const t = teo(obj.teo), d = desdeDe(t); return d ? mezcla(d, t.p, 0.5) : t.p; }, forma: () => "paso", texto: "<b>Un paso falso.</b> Si un paso de la prueba de la segunda vez no saliera de lo que cita, caería el teorema y todo lo que depende de él (capítulo 12), como la pérdida y la segunda vez, y la lectura apoyada en él. Por eso cada prueba se puede revisar paso por paso. Lean revisa esta: usa el Axioma 3, y ningún otro." },
+    prueba: { blanco: () => { const t = teo(obj.teo), d = desdeDe(t); return d ? mezcla(d, t.p, 0.5) : t.p; }, forma: () => "paso", texto: "<b>Un paso falso.</b> Si un paso de la prueba de la segunda vez en el libro no saliera de lo que cita, caería la exposición, no el teorema: Lean revisa esa prueba para todos los mundos, y usa el Axioma 3 y ningún otro. Contra un teorema revisado por Lean queda otro ataque: que el enunciado de Lean no diga lo mismo que el libro, que es un problema de traducción. Un teorema sin Lean, como lo finito vuelve, sí caería con un paso falso, y con él lo que depende de él (capítulo 12)." },
     mundo: { blanco: () => teo("t2").p, forma: () => "mundo", texto: "<b>Un mundo contra un teorema.</b> Un teorema no admite este caso: si un mundo que cumple los axiomas lo contradijera, no habría sido un teorema, y la prueba tenía un paso falso. Sólo se critica su prueba. El verificador busca ese mundo entre los 885 mundos chicos y no lo encuentra; Lean revisa la prueba del inquilino para todos." },
     tesis: { blanco: () => TES[0].p, forma: () => "recta", texto: "<b>Un mundo contra una tesis.</b> La tesis 4 de la lista, que el significante hace agujero, traducida como «toda cadena tiene agujero». La recta cumple los cuatro axiomas y no tiene ninguna vuelta: la tesis no se sigue de ellos. Con la finitud se demuestra, porque lo finito tiene agujero. Veredicto: independiente; demostrada con la finitud, refutada en la recta (capítulo 15). Así queda registrada." },
-    rival: { blanco: () => null, forma: () => "rival", texto: "<b>Un programa rival mejor.</b> Aparece otro programa que explica lo mismo y anticipa algo más. Para Lakatos recién entonces hay falsación: «There is no falsification before the emergence of a better theory» (p. 229). Si este programa todavía da resultados nuevos, los dos conviven y compiten; el núcleo se abandona cuando el programa deja de anticipar hechos nuevos (p. 243). En el libro no hay rival: es un caso supuesto." },
+    rival: { blanco: () => null, forma: () => "rival", texto: "<b>Un rival supuesto.</b> El libro no escribe ningún rival; éste es un supuesto de la página. Es la otra álgebra, la que niega el Axioma 1. Tal como está pierde el inquilino, lo finito vuelve y que el sujeto del bucle vuelva; acá se supone que los recupera por otro camino y anticipa algo más. Para Lakatos recién entonces hay falsación: «There is no falsification before the emergence of a better theory» (p. 229); un programa se elimina si degenera «and there is a better, rival, metaphysics to replace it» (p. 235). Un rival no decide solo: los dos conviven y compiten." },
     lectura: { blanco: () => centroSeg(obj.seg), forma: () => "texto", texto: "<b>Un texto contra una lectura.</b> Las lecturas de los teoremas están en el cinturón, como «el agujero es la Cosa». Un mundo no las toca, porque el teorema vale en todos; las toca un texto que las contradiga, o una traducción distinta con otras consecuencias. Si acierta, cae la tesis leída, no el teorema, y se registra. El cinturón se ajusta con reglas: una traducción nueva es progresiva si da un resultado que antes no estaba; si sólo rescata la tesis caída, es degenerativa." },
   };
 
-  // el modo acumulado: cada golpe se supone acertado y su daño queda
+  // la historia del programa: cada golpe se supone acertado, su efecto queda, y la decisión es de quien investiga
   let modo = "uno";
-  const UMBRAL = 3;
-  let acum = null;
-  const acumNuevo = () => ({ trad: [], teo: [], rescates: [], resiste: 0 });
+  let H = null;
+  const histNueva = () => ({ trad: [], teo: [], expo: [], rescates: [], prog: [], anom: 0, resiste: 0, rival: false, decision: null, reg: [], paso: 0 });
+  let apagado = 0;   // 0: el programa en uso; 1: abandonado, gris
+  const NO_LEAN = TEO.filter(t => !t.lean).map(t => t.id), CON_LEAN = TEO.filter(t => t.lean).map(t => t.id);
+  // el registro, con la regla del capítulo 2: cada cambio se rotula al hacerlo; el rótulo describe, no obliga,
+  // y si cambia se escribe debajo, con su fecha, sin borrar el anterior
+  const anotar = txt => { H.paso++; H.reg.push(`Paso ${H.paso}: ${txt}`); };
+  const balance = () => `cambios de traducción: ${H.rescates.length}; sólo rescatan: ${H.rescates.length - H.prog.length}; dieron después un resultado: ${H.prog.length}`;
   const CAIDA = {
-    traduccion: "<b>Cae la teoría del sujeto.</b> Cayeron las traducciones de los cuatro axiomas, y sin traducción ningún axioma dice nada de Lacan (capítulo 1). Queda el álgebra: consistente, con sus teoremas, pero sin interpretar. Ya no es una teoría del sujeto. Por acá puede caer, y es a propósito: la traducción es el flanco que el libro abre para que se lo pueda atacar.",
-    teoremas: "<b>Cae la teoría: se quedó sin teoremas.</b> Lo que le da contenido a un núcleo es que de los axiomas salgan teoremas que no eran evidentes (capítulo 1). Con todas las pruebas rotas, los axiomas siguen siendo consistentes, pero no se sigue nada de ellos, y con los teoremas caen sus lecturas. En el libro, Lean revisa muchas de esas pruebas: es el blanco más difícil.",
-    rival: `<b>Cae el programa: lo superó un rival mejor.</b> El cinturón ya había rescatado ${UMBRAL} veces una lectura caída sin dar nada nuevo, y apareció otro programa que explica lo mismo y anticipa hechos nuevos. Para Lakatos no hay falsación antes de una teoría mejor (p. 229), y un núcleo se abandona cuando el programa deja de anticipar hechos nuevos (p. 243). Entonces cae todo, núcleo incluido, y queda el rival. Lakatos no da un número: el ${UMBRAL} de los rescates es de esta página.`,
+    traduccion: "<b>Se vacía la teoría del sujeto.</b> Cayeron las traducciones de los cuatro axiomas, y sin traducción ningún axioma dice nada de Lacan (capítulo 1). Queda el álgebra: consistente, con sus teoremas, pero sin interpretar. No es una falsación: ningún axioma fue refutado; dejaron de decir algo. Por acá puede caer, y es a propósito: la traducción es el flanco que el libro abre para que se lo pueda atacar.",
+    teoremas: "<b>La teoría se queda sin teoremas.</b> Lo que le da contenido a un núcleo es que de los axiomas salgan teoremas que no eran evidentes (capítulo 1). Para llegar acá hubo que suponer pasos falsos en todas las pruebas del libro y, en las que revisa Lean, también que su enunciado no decía lo mismo. Los axiomas siguen siendo consistentes. No es una falsación: es una pérdida de contenido.",
   };
-  function textoAcum(id) {
-    const n = acum;
-    if (id === "traduccion") return `<b>Cae la traducción del Axioma ${obj.ax + 1}</b> (${n.trad.length} de 4). ${obj.ax === 0 ? "Es el flanco del capítulo 1: acá se supone que el texto acierta. " : ""}El axioma sigue en el cálculo; cae lo que se leía con él. Si caen las cuatro, el núcleo deja de ser una teoría del sujeto.`;
-    if (id === "prueba") { const t = teo(obj.teo), dep = TEO.filter(x => x.de === t.id && n.teo.includes(x.id)); return `<b>Un paso falso en la prueba ${("de " + t.n).replace(/^de el /, "del ")}.</b> Cae el teorema${dep.length ? ", y con él " + dep.map(x => x.n).join(", ") + ", que lo usa" : ""} (${n.teo.length} de ${TEO.length}). Los axiomas no se tocan: una prueba rota no los refuta. Si caen todos los teoremas, la teoría se queda sin contenido.`; }
-    if (id === "lectura") return `<b>Cae una lectura, y la reemplaza una traducción que sólo la rescata</b>: un cambio degenerativo (${n.rescates.length} de ${UMBRAL}). El teorema queda en pie. ${n.rescates.length >= UMBRAL ? "El programa ya es degenerativo, pero no cae solo: para Lakatos falta una teoría mejor (p. 229). Pruebe ahora con un rival." : "Un programa que sólo se defiende, sin dar nada nuevo, va camino de ser abandonado."}`;
-    if (id === "rival") return n.rescates.length >= UMBRAL ? "<b>Aparece un rival mejor, y el programa ya era degenerativo.</b>" : `<b>Resistió.</b> Aparece un rival, pero el programa todavía no es degenerativo (${n.rescates.length} de ${UMBRAL} rescates): los dos conviven y compiten. Cae el que deje de anticipar hechos nuevos (p. 243).`;
-    const resiste = { axioma: "Negar un axioma no suma daño: da otra álgebra, y ésta sigue igual.", contradiccion: "La contradicción no se acumula: cada vez la para el anillo de tres lugares, que cumple los cuatro axiomas. Por acá el núcleo no puede caer.", definicion: "Cambiar una definición no suma daño: se rehacen los teoremas que dependían de ella. Si alguna prueba no sale, eso es un paso falso.", mundo: "No suma daño: un mundo que cumple los axiomas no contradice un teorema.", tesis: "Una tesis independiente no le quita nada a la teoría: queda registrada con su veredicto." }[id];
+  function textoHist(id) {
+    const n = H;
+    if (id === "traduccion") return `<b>Cae la traducción del Axioma ${obj.ax + 1}</b> (${n.trad.length} de 4). ${obj.ax === 0 ? "Es el flanco del capítulo 1: acá se supone que el texto acierta. " : ""}El axioma sigue en el cálculo; cae lo que se leía con él. Si caen las cuatro, la teoría del sujeto se vacía.`;
+    if (id === "prueba") {
+      const t = teo(obj.teo), de = ("de " + t.n).replace(/^de el /, "del ");
+      if (obj.tipo === "expo") return `<b>Un paso falso en la prueba ${de}, en el libro.</b> Cae la exposición, no el teorema: Lean revisa la prueba para todos los mundos. Para tumbarlo hay que mostrar que el enunciado de Lean no dice lo mismo que el libro. Vuelva a atacarlo para suponer eso.`;
+      return `<b>${t.lean ? `El enunciado de Lean no decía lo mismo que el libro: cae ${t.n}` : `Un paso falso en la prueba ${de}: cae el teorema`}</b> (${n.teo.length} de ${TEO.length} caídos). Los axiomas no se tocan: una prueba rota no los refuta. Con él caen sus lecturas.`;
+    }
+    if (id === "lectura") return `<b>Un texto contra una lectura: cae la lectura y la reemplaza una traducción ad hoc.</b> Queda una anomalía registrada y un rescate que, por ahora, sólo rescata: degenerativo. Pero las ideas nuevas son al principio «casi completamente ad hoc» (Lakatos, según Feyerabend, p. 79): el rescate puede dar un resultado más adelante. El rótulo describe y no obliga a abandonar nada (capítulo 2).`;
+    if (id === "tesis") return `<b>Una tesis que no se sigue de los axiomas</b> queda registrada como anomalía (${n.anom}). Toda teoría vive en un «océano de anomalías» (Feyerabend, p. 38): ninguna, sola, la tumba.`;
+    if (id === "rival") return `${ESC.rival.texto} En el registro, ${balance()}. Decida usted: abandonarlo o conservarlo. Ninguna regla lo decide: los criterios de Lakatos «describen la situación…, pero no le aconsejan cómo ha de proceder» (Feyerabend, p. 172).`;
+    const resiste = { axioma: "Negar un axioma no suma daño: da otra álgebra, y ésta sigue igual. Esa otra álgebra puede volverse un rival.", contradiccion: "La contradicción no se acumula: cada vez la para el anillo de tres lugares, que cumple los cuatro axiomas. Por acá el núcleo no puede caer.", definicion: "Cambiar una definición no suma daño: se rehacen los teoremas que dependían de ella. Si alguna prueba no sale, eso es un paso falso.", mundo: "No suma daño: un mundo que cumple los axiomas no contradice un teorema." }[id];
     return `<b>Resistió.</b> ${resiste}`;
   }
   function pintarEstado() {
-    if (modo !== "acum") { estado.hidden = true; return; }
-    estado.hidden = false;
-    estado.textContent = `Traducciones del núcleo caídas: ${acum.trad.length} de 4 · Teoremas caídos: ${acum.teo.length} de ${TEO.length} · Rescates degenerativos: ${acum.rescates.length} de ${UMBRAL}${acum.rescates.length >= UMBRAL ? " (el programa es degenerativo)" : ""} · Golpes que no pudieron con ella: ${acum.resiste}`;
+    const hist = modo === "hist";
+    estado.hidden = !hist;
+    document.getElementById("nucleo3d-historia").hidden = !hist;
+    if (!hist) return;
+    const deg = H.rescates.length - H.prog.length;
+    estado.textContent = `Programa: ${H.decision === "abandonado" ? "abandonado, no refutado" : "en uso"} · Anomalías registradas: ${H.anom} · Cambios de traducción: ${deg} sólo rescatan, ${H.prog.length} dieron después un resultado · Rival: ${H.rival ? "la otra álgebra" : "ninguno"} · Traducciones caídas: ${H.trad.length} de 4 · Teoremas caídos: ${H.teo.length} de ${TEO.length} (exposiciones rotas con Lean en pie: ${H.expo.filter(x => !H.teo.includes(x)).length}) · Golpes que no pudieron con ella: ${H.resiste}`;
+    const lista = document.getElementById("nucleo3d-registro");
+    lista.hidden = !H.reg.length;
+    lista.innerHTML = H.reg.map(x => `<li>${x}</li>`).join("");
+    const ab = H.decision === "abandonado";
+    document.getElementById("nucleo3d-fruto").disabled = ab || deg === 0;
+    document.getElementById("nucleo3d-abandonar").hidden = !H.rival || ab;
+    document.getElementById("nucleo3d-conservar").hidden = !H.rival || ab;
+    document.getElementById("nucleo3d-resurge").hidden = !ab;
+    botonesGolpe().forEach(b => { b.disabled = ab || !!caida; });
   }
 
   const INICIO = "Elija un golpe. El núcleo es el par de los axiomas y su traducción; el cinturón, lo que se ajusta cuando llega un golpe.";
-  const INICIO_ACUM = `Modo acumulado: cada golpe se supone acertado y su daño queda; no son resultados del libro. La teoría puede caer de tres maneras: si caen las traducciones de los cuatro axiomas, si caen todos los teoremas, o si aparece un rival mejor cuando el programa ya es degenerativo, porque el cinturón rescató ${UMBRAL} veces una lectura caída sin dar nada nuevo. Los otros golpes no la pueden derribar. Pruebe.`;
+  const INICIO_HIST = "La historia del programa: cada golpe se supone acertado y su efecto queda; no son resultados del libro. Las anomalías se juntan alrededor y, solas, no tumban nada. Los rescates de lecturas caídas quedan en el registro con la regla del capítulo 2: degenerativo si sólo rescata, y si después da un resultado se escribe debajo, con su fecha, que pasó a ser progresivo. Si aparece un rival, la decisión de abandonar o conservar el programa es suya: ninguna regla la toma. Hay dos maneras de vaciar la teoría, que no son falsaciones: que caigan las traducciones de los cuatro axiomas, o todos los teoremas.";
   let esc = null, p = 1, desde = null, turno = 0, rivalPos = null, rivalDesde = null;
   const IMPACTO = 0.45, DUR = 4600;
   const botonesGolpe = () => document.querySelectorAll("#nucleo3d-botones button");
 
   function lanzar(id, encadenar) {
-    if (caida) return;
+    if (caida || (H && H.decision === "abandonado")) return;
     const mio = ++turno;
-    obj = { ax: 0, teo: "t1", seg: 13 };
-    const degenerativo = modo === "acum" && acum.rescates.length >= UMBRAL;
-    if (modo === "acum") {
-      if (id === "traduccion") { obj.ax = [0, 1, 2, 3].find(i => !acum.trad.includes(i)); acum.trad.push(obj.ax); }
+    obj = { ax: 0, teo: "t1", seg: 13, tipo: "expo" };
+    if (modo === "hist") {
+      if (id === "traduccion") { obj.ax = [0, 1, 2, 3].find(i => !H.trad.includes(i)); H.trad.push(obj.ax); }
       else if (id === "prueba") {
-        obj.teo = TEO.find(t => !acum.teo.includes(t.id)).id;
-        acum.teo.push(obj.teo);
-        TEO.filter(t => t.de === obj.teo && !acum.teo.includes(t.id)).forEach(t => acum.teo.push(t.id));
-      } else if (id === "lectura") { obj.seg = [13, 20, 21, 22, 23, 12, 14, 15, 16, 18, 19, 17].find(s => !acum.rescates.includes(s)); acum.rescates.push(obj.seg); }
-      else if (!(id === "rival" && degenerativo)) acum.resiste++;
+        const vivo = x => !H.teo.includes(x);
+        const sinExpo = CON_LEAN.find(x => vivo(x) && !H.expo.includes(x));
+        obj.teo = NO_LEAN.find(vivo) || sinExpo || CON_LEAN.find(vivo);
+        const t = teo(obj.teo);
+        if (t.lean && !H.expo.includes(t.id)) { obj.tipo = "expo"; H.expo.push(t.id); }
+        else { obj.tipo = "cae"; H.teo.push(t.id); TEO.filter(x => x.de === t.id && !x.lean && vivo(x.id)).forEach(x => H.teo.push(x.id)); }
+      } else if (id === "lectura") { obj.seg = [13, 20, 21, 22, 23, 12, 14, 15, 16, 18, 19, 17].find(s => !H.rescates.includes(s)); if (obj.seg === undefined) return; H.rescates.push(obj.seg); H.anom++; anotar(`cae la lectura ${LECT[obj.seg][0]}; la traducción que la reemplaza sólo la rescata: degenerativa.`); }
+      else if (id === "tesis") H.anom++;
+      else if (id === "rival") H.rival = true;
+      else H.resiste++;
     }
     esc = id; p = 0;
     botonesGolpe().forEach(b => b.setAttribute("aria-pressed", String(b.dataset.esc === id || (encadenar && b.dataset.esc === "todos"))));
-    texto.innerHTML = modo === "acum" ? textoAcum(id) : ESC[id].texto;
-    pintarEstado();
-    const motivo = modo === "acum" ? (acum.trad.length === 4 ? "traduccion" : acum.teo.length === TEO.length ? "teoremas" : id === "rival" && degenerativo ? "rival" : null) : null;
+    texto.innerHTML = modo === "hist" ? textoHist(id) : ESC[id].texto;
+    const motivo = modo === "hist" ? (H.trad.length === 4 ? "traduccion" : H.teo.length === TEO.length ? "teoremas" : null) : null;
     if (motivo) botonesGolpe().forEach(b => { b.disabled = true; });
-    if (id === "rival") { rivalDesde = desdeCamara(V(-11, 3, 2)); rivalPos = desdeCamara(V(-4.8, 1.5, 1.5)); }
+    pintarEstado();
     const b = ESC[id].blanco();
     yaw0 = yaw; yawT = b ? yawDeFrente(b) : null;
     const guardado = yaw; if (yawT !== null) yaw = yawT;
@@ -2757,6 +2799,7 @@ function nucleoIniciar() {
       if (motivo) {
         caida = { motivo, c: 0 };
         texto.innerHTML = CAIDA[motivo] + " Use «Reiniciar» para empezar de nuevo.";
+        pintarEstado();
         Reloj.animar(7500, v => { if (caida) caida.c = v; });
         return;
       }
@@ -2766,13 +2809,39 @@ function nucleoIniciar() {
       else document.getElementById("nucleo3d-todos").setAttribute("aria-pressed", "false");
     });
   }
+  // lo que decide quien investiga
+  let fruto = null, brillo = 0;   // el rescate que da un resultado; el destello al resurgir
+  function decidir(que) {
+    turno++;
+    if (que === "fruto") {
+      const s = H.rescates.find(x => !H.prog.includes(x));
+      if (s === undefined) return;
+      H.prog.push(s); fruto = { seg: s, k: 0 };
+      anotar(`la traducción que rescató ${LECT[s][0]} dio un resultado nuevo: pasó a ser progresiva. El rótulo anterior queda arriba.`);
+      Reloj.animar(2600, v => { if (fruto) fruto.k = v; });
+      texto.innerHTML = `<b>El rescate dio un resultado nuevo.</b> La traducción que sólo rescataba anticipó algo que antes no estaba: el cambio pasa a ser progresivo. «La mariposa sale cuando la oruga ha alcanzado su estado más bajo de degradación» (Feyerabend, p. 172). Por eso un rescate no se juzga en el momento: se juzga con la historia (Lakatos, p. 229). En el registro, el cambio se escribe debajo, con su fecha, sin borrar lo anterior (capítulo 2).`;
+    } else if (que === "abandonar") {
+      H.decision = "abandonado";
+      Reloj.animar(3200, v => { apagado = v; pintarEstado(); });
+      texto.innerHTML = `<b>Abandonado, no refutado.</b> El núcleo no cayó: los axiomas siguen siendo consistentes y los teoremas, teoremas. Lo que se deja es el programa: nadie trabaja más en él, y el trabajo pasa al rival. Es un paso legítimo, y también lo habría sido conservarlo: la metodología de Lakatos no puede «especificar las circunstancias en las que un programa de investigación debe de abandonarse» (Feyerabend, p. 174). Un programa abandonado puede volver.`;
+    } else if (que === "conservar") {
+      H.decision = "conservado";
+      brillo = 0; Reloj.animar(2000, v => { brillo = v; });
+      texto.innerHTML = `<b>Conservado.</b> También es legítimo. Lakatos admite que «es posible adherirse racionalmente a un programa degenerativo hasta que sea superado por otro programa rival e incluso después» (citado por Feyerabend, pp. 172-173). «Los programas pueden salir de sus cubetas degenerativas» (p. 173). Ningún criterio obliga a soltarlo; Feyerabend saca de ahí su «todo sirve» (p. 174).`;
+    } else if (que === "resurge") {
+      H.decision = null;
+      brillo = 0; Reloj.animar(2600, v => { apagado = 1 - suave(v); brillo = v; pintarEstado(); });
+      texto.innerHTML = `<b>El programa resurge.</b> Un programa abandonado vuelve cuando da resultados nuevos. Feyerabend da ejemplos: el resurgimiento de la teoría atómica y la revolución copernicana (p. 173). Por eso abandonar no es refutar: lo abandonado queda escrito, y se lo puede retomar.`;
+    }
+    pintarEstado();
+  }
   function ponerModo(m) {
-    modo = m; turno++; esc = null; p = 1; caida = null; acum = acumNuevo();
+    modo = m; turno++; esc = null; p = 1; caida = null; H = histNueva(); apagado = 0; fruto = null; brillo = 0;
     document.querySelectorAll("#nucleo3d-modo [data-modo]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.modo === m)));
-    document.getElementById("nucleo3d-reiniciar").hidden = m !== "acum";
-    document.getElementById("nucleo3d-todos").hidden = m === "acum" || reducido;
+    document.getElementById("nucleo3d-reiniciar").hidden = m !== "hist";
+    document.getElementById("nucleo3d-todos").hidden = m === "hist" || reducido;
     botonesGolpe().forEach(b => { b.disabled = false; b.setAttribute("aria-pressed", "false"); });
-    texto.textContent = m === "acum" ? INICIO_ACUM : INICIO;
+    texto.textContent = m === "hist" ? INICIO_HIST : INICIO;
     pintarEstado();
   }
   document.getElementById("nucleo3d-botones").addEventListener("click", e => {
@@ -2782,7 +2851,11 @@ function nucleoIniciar() {
   document.getElementById("nucleo3d-modo").addEventListener("click", e => {
     const bt = e.target.closest("button"); if (!bt) return;
     if (bt.dataset.modo) ponerModo(bt.dataset.modo);
-    else if (bt.id === "nucleo3d-reiniciar") ponerModo("acum");
+    else if (bt.id === "nucleo3d-reiniciar") ponerModo("hist");
+  });
+  document.getElementById("nucleo3d-historia").addEventListener("click", e => {
+    const bt = e.target.closest("button"); if (!bt || bt.disabled) return;
+    decidir(bt.dataset.decide);
   });
   document.getElementById("nucleo3d-vista").addEventListener("click", e => {
     const bt = e.target.closest("button"); if (!bt) return;
@@ -2838,18 +2911,19 @@ function nucleoIniciar() {
   // rótulos: se juntan y se dibujan al final, sin pisarse; los de más prioridad primero
   let rotulos = [];
   const rotulo = (txt, x, y, color, alfa, prio = 0, negrita = false) => { if (alfa > 0.02) rotulos.push({ txt, x, y, color, alfa, prio, negrita }); };
-  function dibujarRotulos() {
+  function dibujarRotulos(gris = "none") {
     const puestos = [];
     rotulos.sort((a, b) => b.prio - a.prio || b.alfa - a.alfa);
     for (const r of rotulos) {
       ctx.font = `${r.negrita ? "600 " : ""}12px ${fuente}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       const w = ctx.measureText(r.txt).width, caja = { x0: r.x - w / 2 - 4, x1: r.x + w / 2 + 4, y0: r.y - 9, y1: r.y + 9 };
       if (r.prio < 10 && puestos.some(c => caja.x0 < c.x1 && caja.x1 > c.x0 && caja.y0 < c.y1 && caja.y1 > c.y0)) continue;
+      ctx.filter = r.prio >= 20 ? "none" : gris;   // lo del programa abandonado, en gris
       puestos.push(caja);
       ctx.globalAlpha = r.alfa * 0.85; ctx.fillStyle = C.surface; ctx.fillRect(caja.x0, caja.y0, caja.x1 - caja.x0, 18);
       ctx.globalAlpha = r.alfa; ctx.fillStyle = r.color; ctx.fillText(r.txt, r.x, r.y);
     }
-    rotulos = [];
+    rotulos = []; ctx.filter = "none";
   }
   const profundo = z => Math.max(0.25, Math.min(1, 0.75 - z * 0.1));
 
@@ -2888,7 +2962,8 @@ function nucleoIniciar() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
     // lo que cae sacude el cuadro
     const qi = esc && p >= IMPACTO ? (p - IMPACTO) / (1 - IMPACTO) : 0;
-    const dania = esc && p >= IMPACTO && !caida && (modo === "acum" ? ["traduccion", "prueba", "lectura"] : ["prueba", "lectura"]).includes(esc);
+    const coraza = esc === "prueba" && obj.tipo === "expo" && teo(obj.teo).lean;   // el golpe da en la coraza de Lean
+    const dania = esc && p >= IMPACTO && !caida && !coraza && (modo === "hist" ? ["traduccion", "prueba", "lectura"] : ["lectura"]).includes(esc);
     let temblor = dania && qi < 0.35 ? 14 * (1 - qi / 0.35) ** 2 : 0, destello = dania && qi < 0.12 ? 0.32 * (1 - qi / 0.12) : 0;
     if (caida) {
       const golpes = ["teo", "trad", "ax"].filter(g => CAEN[caida.motivo].includes(g)).map(g => pulso(caida.c, ORDEN[g]));
@@ -2908,18 +2983,16 @@ function nucleoIniciar() {
     // cuánto cayó cada cosa: 1 si ya cayó antes; q si cae con el golpe en curso
     const grado = (lista, x, actual) => !lista.includes(x) ? 0 : (enCurso && actual) ? q : 1;
     const caeTeo = {};
-    if (modo === "acum") for (const id of acum.teo) caeTeo[id] = grado(acum.teo, id, esc === "prueba" && (id === obj.teo || teo(id).de === obj.teo));
-    else if (golpeo && esc === "prueba") { caeTeo.t1 = q; caeTeo.t6 = q; }
+    if (modo === "hist") for (const id of H.teo) caeTeo[id] = grado(H.teo, id, esc === "prueba" && obj.tipo === "cae" && (id === obj.teo || teo(id).de === obj.teo));
     const brillaTeo = new Set();
     if (golpeo && esc === "definicion") TEO.filter(t => t.fija).forEach(t => brillaTeo.add(t.id));
     if (golpeo && esc === "mundo") brillaTeo.add("t2");
     const tradCae = {};
-    if (modo === "acum") for (const i of acum.trad) tradCae[i] = grado(acum.trad, i, esc === "traduccion" && i === obj.ax);
+    if (modo === "hist") for (const i of H.trad) tradCae[i] = grado(H.trad, i, esc === "traduccion" && i === obj.ax);
     const rescate = {};   // segmento → avance de su caída y reemplazo
-    if (modo === "acum") for (const s of acum.rescates) rescate[s] = grado(acum.rescates, s, esc === "lectura" && s === obj.seg);
+    if (modo === "hist") for (const s of H.rescates) rescate[s] = grado(H.rescates, s, esc === "lectura" && s === obj.seg);
     else if (golpeo && esc === "lectura") rescate[obj.seg] = q;
     const segRojo = new Set();
-    if (golpeo && esc === "prueba" && modo === "uno") segRojo.add(17);
     for (const [s, id] of Object.entries(LECTURA_DE)) if ((caeTeo[id] || 0) > 0.5) segRojo.add(+s);
 
     const items = [];
@@ -2981,8 +3054,8 @@ function nucleoIniciar() {
     TEO.forEach(t => {
       const tp = P(posTeo(t), "teo"), cae = caeTeo[t.id] || 0;
       const d = DEFS[t.def || t.id];
-      toca(tp, 0.12 * tp.s, d.n, d.t(), t.def || t.id);
-      const roto = esc === "prueba" && golpeo && t.id === obj.teo;
+      toca(tp, 0.12 * tp.s, d.n, d.t() + (t.lean ? LEAN_TXT : ""), t.def || t.id);
+      const roto = esc === "prueba" && golpeo && t.id === obj.teo && !(coraza && t.lean);
       const origenRoto = roto ? desdeDe(t) : null;
       t.usa.forEach(i => {
         const a = P(AX[i].p, "ax"), esteRoto = roto && origenRoto === AX[i].p;
@@ -2996,6 +3069,12 @@ function nucleoIniciar() {
       items.push({ z: tp.z, f: () => {
         if (brillaTeo.has(t.id)) anillo(tp, 0.2 * tp.s + 4, esc === "mundo" ? C.fija : C.sujeto, 0.6 * (1 - Math.abs(Math.sin(p * 18)) * 0.5));
         if (roto && !origenRoto) anillo(tp, 0.2 * tp.s + 4, C.cae, 1 - q);
+        if (t.lean && !cae) {   // la coraza de Lean
+          const golpe = roto && coraza ? 1 - q : 0, rr = 0.2 * tp.s + 3 + 6 * golpe;
+          ctx.globalAlpha = 0.35 + 0.65 * golpe; ctx.strokeStyle = C.vuelta; ctx.lineWidth = 1.5 + 2.5 * golpe;
+          ctx.beginPath(); for (let j = 0; j <= 6; j++) { const a = j * Math.PI / 3 + Math.PI / 6; ctx[j ? "lineTo" : "moveTo"](tp.x + rr * Math.cos(a), tp.y + rr * Math.sin(a)); } ctx.stroke();
+          if (modo === "hist" && H.expo.includes(t.id)) { ctx.setLineDash([3, 3]); ctx.strokeStyle = C.cae; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(tp.x, tp.y, rr + 4, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]); }
+        }
         circulo(tp, 0.12 * tp.s, cae > 0 ? C.cae : C.fija, cae > 0 ? 1 - 0.5 * cae : 0.95);
       } });
     });
@@ -3007,7 +3086,7 @@ function nucleoIniciar() {
       let color = tipo === "def" ? C.sujeto : C.idioma, alfa = 0.75;
       if (rescate[c.seg] !== undefined) {
         const g = rescate[c.seg];
-        if (g > 0.7) { color = C.vuelta; alfa = 0.75 * suave((g - 0.7) / 0.3) + 0.1; } else if (g > 0) { color = C.cae; alfa = 0.9; }
+        if (g > 0.7) { color = modo === "hist" && H.prog.includes(c.seg) && !(fruto && fruto.seg === c.seg && fruto.k < 0.5) ? C.fija : C.vuelta; alfa = 0.75 * suave((g - 0.7) / 0.3) + 0.1; } else if (g > 0) { color = C.cae; alfa = 0.9; }
       } else if (segRojo.has(c.seg)) color = C.cae;
       if (c.seg === 0 && golpeo && esc === "definicion") color = q < 0.5 ? C.cae : C.sujeto;
       items.push({ z: t.z, f: () => circulo(t, 0.03 * t.s, color, alfa * profundo(t.z)) });
@@ -3015,7 +3094,7 @@ function nucleoIniciar() {
     for (let i = 0; i < NS; i++) {
       const t = P(centroSeg(i), tipoSeg(i));
       const lt = LECT[i], tl = lt && lt[2] ? teo(lt[2]) : null;
-      const info = rescate[i] > 0.7 ? INFO.rescate
+      const info = rescate[i] > 0.7 ? (modo === "hist" && H.prog.includes(i) ? INFO.fruto : INFO.rescate)
         : DEF_DE[i] ? ["Definición: " + DEFS[DEF_DE[i]].n.toLowerCase(), DEFS[DEF_DE[i]].t() + trabajo(DEF_DE[i]), DEF_DE[i]]
         : ["Lectura: " + lt[0], lt[1] + (tl ? ` <b>Lee</b> ${tl.n}; si el teorema cae, cae con él.` : "") + " Está en el cinturón: la toca un texto, no un mundo."];
       toca(t, 0.3 * t.s, ...info);
@@ -3052,31 +3131,38 @@ function nucleoIniciar() {
       const t = proyectar(V(0, -1.6, 0)); rotulo("el anillo de tres lugares", t.x, t.y, C.fija, ap, 20, true);
     }
     // el proyectil
-    // el rival entra desde un costado y se queda
-    if (rivalPos && (esc === "rival" || (caida && caida.motivo === "rival"))) {
-      const k = esc === "rival" && !caida ? suave(p / IMPACTO) : 1, centro = caida ? mezcla(rivalPos, V(0, 0, 0), suave((caida.c - 0.6) / 0.4)) : mezcla(rivalDesde, rivalPos, k), ang = performance.now() / 2000;
-      for (let i = 0; i < 28; i++) {
-        const a = i * 2 * Math.PI / 28 + ang, t = proyectar(suma(centro, V(1.0 * Math.cos(a), 0.12 * Math.sin(a * 2), 1.0 * Math.sin(a))));
-        items.push({ z: t.z, f: () => circulo(t, 0.035 * t.s, C.fija, 0.85 * k) });
-      }
-      [V(1, 1, 1), V(1, -1, -1), V(-1, 1, -1), V(-1, -1, 1)].forEach(d => {
-        const t = proyectar(suma(centro, escala(d, 0.32)));
-        items.push({ z: t.z, f: () => circulo(t, 0.11 * t.s, C.fija, k) });
+    // el rival: la otra álgebra, que sube desde abajo y se queda
+    const hayRival = modo === "hist" ? H.rival : esc === "rival";
+    if (hayRival && !caida) {
+      const k = esc === "rival" ? suave(p / IMPACTO) : 1, centro = mezcla(V(0, -6, 0), V(0, -2.9, 0), k), ang = performance.now() / 2600;
+      const vivo = it => { it.vivo = true; items.push(it); };
+      AX.forEach((a, i) => { const t = proyectar(suma(centro, a.p, 0.75)); vivo({ z: t.z, f: () => esfera(t, 0.13 * t.s, a.n, k, i === 0) }); });
+      const comunes = TEO.filter(t => !t.usa.includes(0));
+      comunes.forEach((tt, i) => {
+        const a = i * 2 * Math.PI / comunes.length + ang, t = proyectar(suma(centro, V(1.35 * Math.cos(a), 0.15 * Math.sin(a * 3), 1.35 * Math.sin(a))));
+        vivo({ z: t.z, f: () => circulo(t, 0.09 * t.s, C.fija, 0.9 * k) });
       });
       const c = proyectar(centro);
-      rotulo("un programa rival", c.x, c.y - 1.2 * c.s, C.fija, k, 22, true);
-      toca(c, 1.0 * c.s, "Un programa rival", ESC.rival.texto);
-      if (k >= 1) {   // hechos nuevos que anticipa
+      rotulo("rival supuesto por la página (el libro no tiene ninguno): la otra álgebra, sin A1", c.x, c.y + 0.9 * c.s, C.fija, k, 22, true);
+      toca(c, 0.9 * c.s, ...INFO.rival);
+      if (k >= 1) {   // los hechos nuevos que se supone que anticipa
         for (let i = 0; i < 6; i++) {
-          const f = ((performance.now() / 1600) + i / 6) % 1, d = escala(V(Math.cos(i * 1.7), 0.6 + 0.3 * Math.sin(i), Math.sin(i * 1.7)), 1);
-          const t = proyectar(suma(centro, d, 0.4 + 1.4 * f));
-          items.push({ z: -97, f: () => { rombo(t, 5 * (1 - f) + 2, C.fija, 1 - f); } });
+          const f = ((performance.now() / 1600) + i / 6) % 1, d = escala(V(Math.cos(i * 1.7), -0.4 - 0.3 * Math.sin(i), Math.sin(i * 1.7)), 1);
+          const t = proyectar(suma(centro, d, 0.5 + 1.3 * f));
+          vivo({ z: -97, f: () => rombo(t, 5 * (1 - f) + 2, C.fija, 1 - f) });
         }
-        if (!caida) {
-          const o = proyectar(V(0, 0, 0));
-          items.push({ z: -96, f: () => linea(c, o, C.fija, 0.7, 2, [7, 5]) });
-          rotulo("explica lo mismo y anticipa algo más", (c.x + o.x) / 2, (c.y + o.y) / 2 - 14, C.fija, 1, 21, true);
-        }
+        const o = proyectar(V(0, -0.6, 0));
+        vivo({ z: -96, f: () => linea(c, o, C.fija, 0.6, 2, [7, 5]) });
+        rotulo("supuesto: recupera lo que pierde y anticipa algo más", (c.x + o.x) / 2 + 40, (c.y + o.y) / 2, C.fija, 1, 21, true);
+      }
+    }
+    // el océano de anomalías: se juntan alrededor y no tumban nada
+    if (modo === "hist" && H.anom) {
+      for (let i = 0; i < H.anom * 7; i++) {
+        const a = i * 2.39996 + performance.now() / 9000, y = (azar(V(i, 3, 3)) - 0.5) * 2.2, rr = 5 + 0.5 * azar(V(i, 4, 4));
+        const t = proyectar(V(rr * Math.cos(a), y, rr * Math.sin(a)));
+        items.push({ z: t.z, f: () => circulo(t, 0.035 * t.s, C.cae, 0.75 * profundo(t.z)) });
+        if (i % 7 === 0) toca(t, 9, ...INFO.anom);
       }
     }
     if (esc && !caida && esc !== "rival") {
@@ -3099,9 +3185,23 @@ function nucleoIniciar() {
         items.push({ z: -99, f: () => anillo(b, 8 + 40 * k, esc === "mundo" ? C.fija : C.cae, 1 - k) });
       }
     }
-    items.sort((a, b) => b.z - a.z).forEach(it => it.f());
+    const gris = apagado > 0 ? `grayscale(${apagado}) opacity(${1 - 0.55 * apagado})` : "none";
+    let filtro = "none";
+    items.sort((a, b) => b.z - a.z).forEach(it => { const f = it.vivo ? "none" : gris; if (f !== filtro) { ctx.filter = filtro = f; } it.f(); });
+    ctx.filter = "none";
+    if (fruto && fruto.k < 1 && !reducido) {   // el rescate que da un resultado: hechos nuevos que salen de él
+      const c0 = centroSeg(fruto.seg);
+      for (let i = 0; i < 10; i++) { const d = escala(V(Math.cos(i * 0.63), 0.6, Math.sin(i * 0.63)), 1), t = proyectar(suma(c0, d, 1.6 * fruto.k)); rombo(t, 6 * (1 - fruto.k) + 2, C.fija, 1 - fruto.k); }
+      const t = proyectar(c0); anillo(t, 8 + 50 * fruto.k, C.fija, 1 - fruto.k, 3);
+    }
+    if (brillo > 0 && brillo < 1 && !reducido) { const t = proyectar(V(0, 0, 0)); anillo(t, (1.2 + 3 * brillo) * t.s, C.fija, 1 - brillo, 4); }
+    if (coraza && golpeo && !reducido) {   // las astillas rebotan en la coraza
+      const centro = teo(obj.teo).p;
+      astillas(centro, qi * 1.2, C.vuelta, 30);
+      if (qi < 0.4) anillo(proyectar(centro), 12 + 50 * qi / 0.4, C.vuelta, 1 - qi / 0.4, 3);
+    }
     if (dania && !reducido) {
-      const centro = esc === "prueba" ? teo(obj.teo).p : ESC[esc].blanco(), c0 = proyectar(centro), k = Math.min(1, qi / 0.25);
+      const centro = esc === "prueba" ? teo(obj.teo).p : ESC[esc].blanco(), c0 = proyectar(centro), k = Math.min(1, qi / 0.25);   // golpe que tumba
       const destinos = esc === "prueba"
         ? [...TEO.filter(t => t.de === obj.teo).map(t => posTeo(t)), ...Object.entries(LECTURA_DE).filter(([, id]) => id === obj.teo).map(([sg]) => centroSeg(+sg))]
         : [];
@@ -3137,7 +3237,8 @@ function nucleoIniciar() {
         const a = proyectar(AX[0].p); rotulo("A1 sigue: es una decisión", a.x, a.y - 0.17 * a.s - 14, C.vuelta, q, 20, true);
         const o = proyectar(suma(OTRA, V(0, -1.05, 0))); rotulo("otra álgebra, sin A1: no valen el inquilino, lo finito vuelve ni el sujeto del bucle", o.x, o.y, C.cae, q, 20, true);
       }
-      if (esc === "traduccion") { const t = proyectar(escala(AX[obj.ax].p, 1.6)); rotulo(modo === "acum" ? `cae la traducción de A${obj.ax + 1}` : "un flanco: dos lecturas, marcadas", t.x, t.y, C.cae, q, 20, true); }
+      if (esc === "traduccion") { const t = proyectar(escala(AX[obj.ax].p, 1.6)); rotulo(modo === "hist" ? `cae la traducción de A${obj.ax + 1}` : "un flanco: dos lecturas, marcadas", t.x, t.y, C.cae, q, 20, true); }
+      if (esc === "prueba") { const t = proyectar(teo(obj.teo).p); rotulo(coraza ? "cae la exposición; el teorema sigue: lo revisa Lean" : "cae el teorema", t.x, t.y - 0.12 * t.s - 16, coraza ? C.vuelta : C.cae, 1, 20, true); }
       if (esc === "definicion") { const t = proyectar(centroSeg(0, R + 0.85)); rotulo("se rehace lo que dependía de ella", t.x, t.y, C.sujeto, q, 20, true); }
       if (esc === "mundo") { const t = proyectar(teo("t2").p); rotulo("no hay tal mundo", t.x, t.y - 0.12 * t.s - 14, C.fija, 1 - Math.max(0, q - 0.7) / 0.3, 20, true); }
       if (esc === "tesis") {
@@ -3146,13 +3247,14 @@ function nucleoIniciar() {
         rotulo("con la finitud, demostrada", t.x - 70, t.y - 0.14 * t.s - 13, C.fija, q, 20, true);
         rotulo("en la recta, no", t.x + 60, t.y + 0.14 * t.s + 30, C.cae, q, 20, true);
       }
-      if (esc === "lectura") { const g = rescate[obj.seg] ?? q, t = proyectar(desplaza(obj.seg, centroSeg(obj.seg, R + 0.5))); rotulo(g > 0.7 ? (modo === "acum" ? "una traducción que sólo rescata" : "otra traducción, con su fecha") : "cae la lectura, no el teorema: se registra", t.x, t.y, g > 0.7 ? C.vuelta : C.cae, 1, 20, true); }
+      if (esc === "lectura") { const g = rescate[obj.seg] ?? q, t = proyectar(desplaza(obj.seg, centroSeg(obj.seg, R + 0.5))); rotulo(g > 0.7 ? (modo === "hist" ? "una traducción ad hoc: por ahora sólo rescata" : "otra traducción, con su fecha") : "cae la lectura, no el teorema: se registra", t.x, t.y, g > 0.7 ? C.vuelta : C.cae, 1, 20, true); }
     }
+    if (apagado > 0.3) { const t = proyectar(V(0, 1.3, 0)); rotulo("abandonado, no refutado", t.x, t.y, C.fg, apagado, 30, true); }
     if (encima && !arrastre) { anillo(encima, Math.max(8, encima.r) + 4, C.fg, 0.7, 1.5); rotulo(encima.titulo, encima.x, encima.y - Math.max(8, encima.r) - 14, C.fg, 1, 25, true); }
-    dibujarRotulos();
+    dibujarRotulos(gris);
     if (destello) { ctx.globalAlpha = destello; ctx.fillStyle = C.cae; ctx.fillRect(-30, -30, w + 60, h + 60); }
     if (caida && caida.c > 0.6) {   // el cartel de la caída
-      const txt = { traduccion: "Cae la teoría del sujeto: queda un álgebra sin interpretar", teoremas: "Cae la teoría: se quedó sin teoremas", rival: "Cae el programa: lo superó un rival mejor" }[caida.motivo];
+      const txt = { traduccion: "Se vacía la teoría del sujeto: queda un álgebra sin interpretar", teoremas: "La teoría se queda sin teoremas" }[caida.motivo];
       ctx.font = `600 ${w < 600 ? 14 : 18}px ${fuente}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       const a = suave((caida.c - 0.6) / 0.12), e = 1 + 0.25 * (1 - a), cy = h / 2 + (40 - h / 2) * suave((caida.c - 0.85) / 0.15);   // aparece al centro y sube, para dejar ver lo que queda
       ctx.translate(w / 2, cy); ctx.scale(e, e); ctx.translate(-w / 2, -cy);
